@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index has two rows and four columns. Larger indices add rows and preserve the fixed width.",
+      "clause": "positive-index-and-array-carrier",
+      "conclusion": "The cardinality in the identity is taken over this four-column matrix family at each eligible height.",
+      "definitions": "The matrix row type has one more index than the height parameter, the column type has four indices, and the entry type has three digits.",
+      "dependencies": "Mathlib finite index types and matrices provide the labelled carrier by assigning a digit to each indexed cell.",
+      "hypotheses": "Positivity constrains the height parameter. Validity of an individual array is handled by the adjacent-square predicate.",
+      "nonvacuity": "The source gives four as the first normalized term, and Andrew gives sixteen qualifying labelled arrays at that height.",
+      "quantifiers": "The implication under the universal natural quantifier selects exactly the positive indices in Alex’s request.",
+      "scope_and_credit": "Alex asks about the sequence for four columns. The three-column and five-column literature addresses different matrix carriers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the last row or column gap, successor selects the final row or column. The construction uses adjacent cells without wrapping.",
+      "clause": "every-adjacent-square-and-signed-cycle",
+      "conclusion": "The pairwise predicate is precisely the local condition used to decide which labelled arrays contribute to the cardinality.",
+      "definitions": "The four integer entries are in the order upper left, upper right, lower left, lower right. The list subtracts each tail from its head around the clockwise cycle.",
+      "dependencies": "Fin successor operations identify the adjacent indices, and integer coercion precedes each subtraction.",
+      "hypotheses": "The four directed differences must be pairwise unequal as integers, so their signs are retained throughout the test.",
+      "nonvacuity": "Andrew’s first step gives explicit legal local squares, and his initial case gives legal full-width arrays.",
+      "quantifiers": "Every adjacent row gap and each of the three adjacent column gaps determine a square subject to the test.",
+      "scope_and_credit": "Andrew transposes the shape in the proof. Transposition reverses the cycle and permutes the negatives of the differences, preserving pairwise distinctness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the raw count sixteen gives the normalized value four, agreeing with the starting term of the question.",
+      "clause": "labelled-count-and-normalization",
+      "conclusion": "The left side of the equality is one quarter of the raw array count, as used in the frozen manuscript and Andrew’s initial case.",
+      "definitions": "Natural cardinality counts the admissible assignments to indexed cells. It is embedded in the reals and divided there by four.",
+      "dependencies": "The finite matrix carrier makes its subtype finite, and natural cardinality followed by real division represents the required count.",
+      "hypotheses": "The condition on a counted array is exactly validity. The source counts each full placement of digits once.",
+      "nonvacuity": "Andrew gives valid arrays in the first case, so the positive-index count is a substantive combinatorial quantity.",
+      "quantifiers": "For each eligible index, the subtype ranges over all labelled arrays satisfying the universal local condition.",
+      "scope_and_credit": "Andrew explicitly divides by four in the initial case. The state counts he sums thereafter inherited that normalization from their initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts at one. Both positive odd and positive even indices are covered by the natural power of negative one.",
+      "clause": "all-positive-indices-closed-form",
+      "conclusion": "The coefficient of the parity factor is twice the square root of two minus three. The bracket also contains three plus twice that square root, and a final two is added outside the product.",
+      "definitions": "The first power uses a real exponent equal to one half of the index minus two. The power of negative one has a natural exponent one greater than the index.",
+      "dependencies": "Mathlib real powers and square roots encode the positive base and radical. Ordinary natural powers encode parity.",
+      "hypotheses": "The index is positive and the left side counts exactly the valid labelled matrices. No real-exponent operation is performed with a negative base.",
+      "nonvacuity": "Alex’s opening terms and Andrew’s first case give a concrete instance. The requested identity extends to every positive index.",
+      "quantifiers": "The real equality holds for all positive natural indices, with no maximum height or finite testing bound.",
+      "scope_and_credit": "Alex is the proposer. The surplus closing parenthesis in the original display is a transcription slip. Andrew’s closing sum confirms the grouping preserved in the frozen formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22e05ef5f995718de5a7a80b4688ddc69cac32b5fbcaedf8861739f2cac5e441",
+  "repository": "lean4human/L4H-20261211-072705-63D3-AlexFourColumnTernaryArrayFormula",
+  "reviewer_operation": "site-review-GjPqFUfQa2uHsZhda-QaU2hRVBcBPdq0b6NpubyQPW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Alex’s saved question contains one proof request: the opening formula must agree with the sequence defined by the array count for all positive indices. The frozen material states the carrier, local integer edge test, normalization and entire real identity. Andrew answers that request with a later counting argument for the same width and normalization. The question’s possible proof strategies are commentary on that one request.",
+  "source_digest": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d",
+  "target_id": "proposition"
+}

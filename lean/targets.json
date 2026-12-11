@@ -24,6 +24,30 @@
           "value": "该恒等式把所有正整数下标处的闭式与四列三元数组的带标号计数联系起来，所计数组的每个相邻方块的顺时针有符号边差均两两不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one gives two rows and three adjacent squares. Index zero is outside the source statement, and no square wraps at a boundary.",
+        "correspondence": {
+          "conclusion": "One quarter of the cardinality equals the complete real expression in the opening display at every positive index.",
+          "correspondence": "The finite row and column types select exactly the required cells. Integer representatives give signed differences. The real cast, division, real power, parity factor, and square roots preserve the displayed equality.",
+          "definitions": "The labelled arrays have four columns, one more row than the index, and entries zero through two. Edge differences use integer subtraction around each square in clockwise order.",
+          "hypotheses": "The natural index is positive and every adjacent square must have pairwise distinct signed edge differences. Each indexed array is counted once.",
+          "reviewer": "site-review-GjPqFUfQa2uHsZhda-QaU2hRVBcBPdq0b6NpubyQPW0",
+          "scope": "The question concerns only Alex’s four-column closed form. The adjacent widths, generating functions, and separate recurrence statements use different targets.",
+          "source_statement": "Alex asks in Math Stack Exchange question 4983723 for an analytical proof that his opening empirical expression gives the counting sequence indexed by the positive integers."
+        },
+        "dependencies": "The Lean target imports Mathlib for finite matrices and cardinalities, integer arithmetic, real powers, and square roots. The separate written answer is literature credit.",
+        "domains": "The index is a positive natural number, entries belong to a three-element finite type, differences belong to the integers, and the normalized equality belongs to the reals.",
+        "evidence": {
+          "audit_sha256": "e3abebc626948514af736547b8afe9ac5d8547e79cfadb04e8f1b9329a27bc36",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22e05ef5f995718de5a7a80b4688ddc69cac32b5fbcaedf8861739f2cac5e441"
+        },
+        "nonvacuity": "Andrew’s initial case counts sixteen labelled arrays at index one, which gives four after normalization. Alex lists four as the first term.",
+        "preparer": "site-publication-f2761c4f8051e15878f4ef7afb7b598065377d00",
+        "reviewer": "site-review-GjPqFUfQa2uHsZhda-QaU2hRVBcBPdq0b6NpubyQPW0",
+        "source_sha256": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d",
+        "target_digest": "d48a421f364d81be557de58ff7753cfe95fa21ae2a27eea978493eec32cef856"
+      },
       "source": {
         "authors": [
           "Alex"
@@ -34,7 +58,7 @@
         "revision": "f2761c4f8051e15878f4ef7afb7b598065377d00",
         "sha256": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d48a421f364d81be557de58ff7753cfe95fa21ae2a27eea978493eec32cef856"
     }
   }
