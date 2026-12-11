@@ -25,8 +25,8 @@ private abbrev Ending (n : ℕ) (a : Row) :=
 
 private noncomputable def endCount (n : ℕ) (a : Row) : ℕ := Nat.card (Ending n a)
 
-private theorem init_valid (n : ℕ) (p : Fin (n + 2) → Row) (hp : validPath (n + 1) p) :
-    validPath n (Fin.init p) := by
+private theorem prefix_valid (n : ℕ) (p : Fin (n + 2) → Row) (hp : validPath (n + 1) p) :
+    validPath n (fun i => p i.castSucc) := by
   intro i
   exact hp i.castSucc
 
@@ -43,20 +43,26 @@ private abbrev Before (n : ℕ) (r : Row) :=
 
 private def deleteLastEquiv (n : ℕ) (r : Row) : Ending (n + 1) r ≃ Before n r where
   toFun p :=
-    ⟨⟨Fin.init p.val, init_valid n p.val p.property.1⟩, by
+    ⟨⟨(fun i => p.val i.castSucc), prefix_valid n p.val p.property.1⟩, by
       have h := p.property.1 (Fin.last n)
-      simpa [Fin.init, Fin.succ_last, p.property.2] using h⟩
+      simpa [Fin.succ_last, p.property.2] using h⟩
   invFun q :=
     ⟨Fin.snoc q.val.val r, snoc_valid n q.val.val q.val.property q.property,
       Fin.snoc_last _ _⟩
   left_inv p := by
     apply Subtype.ext
-    change Fin.snoc (Fin.init p.val) r = p.val
-    exact (congrArg (Fin.snoc (Fin.init p.val)) p.property.2.symm).trans (Fin.snoc_init_self p.val)
+    funext j
+    change @Fin.snoc (n + 1) (fun _ => Row) (fun i => p.val i.castSucc) r j = p.val j
+    refine Fin.lastCases ?_ (fun i => ?_) j
+    · rw [Fin.snoc_last]
+      exact p.property.2.symm
+    · rw [Fin.snoc_castSucc]
   right_inv q := by
     apply Subtype.ext
     apply Subtype.ext
-    exact @Fin.init_snoc (n + 1) (fun _ => Row) r q.val.val
+    funext i
+    change @Fin.snoc (n + 1) (fun _ => Row) q.val.val r i.castSucc = q.val.val i
+    rw [Fin.snoc_castSucc]
 
 private def beforeEquiv (n : ℕ) (r : Row) :
     (Σ a : {a : Row // adjacent a r}, Ending n a.val) ≃ Before n r :=
@@ -117,8 +123,6 @@ private def transition (target source : Fin 4) : ℕ :=
   if target = 1 ∧ source = 2 then 2
   else if (target = 2 ∧ source = 1) ∨ (target = 3 ∧ source = 3) then 1 else 0
 
-set_option maxRecDepth 4096 in
-set_option maxHeartbeats 1000000 in
 private theorem transition_certificate :
     ∀ (r : Row) (c : Fin 4), predecessorCount r c = transition (rowClass r) c := by
   decide +kernel
