@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be one quarter of the number of labelled $(n+1)\\times 4$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "positive-index-and-array-carrier",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    let valid (A : Matrix (Fin (n + 1)) (Fin 4) (Fin 3)) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which every consecutive $2\\times 2$ subarray has four pairwise distinct signed clockwise edge differences. For a subarray with top row $p,q$ and bottom row $r,s$, these differences are $q-p,\\ s-q,\\ r-s,\\ p-r$.",
+      "id": "every-adjacent-square-and-signed-cycle",
+      "lean_fragment": "      ∀ (i : Fin n) (j : Fin 3),\n        let a : ℤ := (A i.castSucc j.castSucc).val\n        let b : ℤ := (A i.castSucc j.succ).val\n        let c : ℤ := (A i.succ j.castSucc).val\n        let d : ℤ := (A i.succ j.succ).val\n        [b - a, d - b, c - d, a - c].Pairwise (· ≠ ·)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compute the edge differences in $\\mathbb{Z}$. Count each labelled array once, divide the total by four, and interpret the formula in $\\mathbb{R}$.",
+      "id": "labelled-count-and-normalization",
+      "lean_fragment": "    let count := Nat.card {A : Matrix (Fin (n + 1)) (Fin 4) (Fin 3) // valid A}\n    (count : ℝ) / 4 =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, the count satisfies\n$$a(n)=2^{n/2-2}\\bigl[(2\\sqrt{2}-3)(-1)^{n+1}+3+2\\sqrt{2}\\bigr]+2.$$",
+      "id": "all-positive-indices-closed-form",
+      "lean_fragment": "    (count : ℝ) / 4 =\n      Real.rpow (2 : ℝ) ((n : ℝ) / 2 - 2) *\n        ((2 * Real.sqrt 2 - 3) * (-1 : ℝ) ^ (n + 1) + 3 + 2 * Real.sqrt 2) + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2761c4f8051e15878f4ef7afb7b598065377d00",
+  "reading": {
+    "en": {
+      "contribution": "The statement ties the proposed real expression to one quarter of the number of labelled arrays whose four signed clockwise edge differences are pairwise distinct in each adjacent square.",
+      "credit": "Alex posed the question and supplied the empirical expression. Andrew gave the counting argument in a later Math Stack Exchange answer. The On-Line Encyclopedia of Integer Sequences supplies the sequence context.",
+      "motivation": "The opening terms suggested that a short expression captures the number of four-column ternary arrays subject to a local rule on edge differences. The question asks for a proof at every positive index.",
+      "statement": "For each positive integer $n$, let $a(n)$ be one quarter of the number of labelled $(n+1)\\times 4$ arrays with entries in $\\{0,1,2\\}$ for which every consecutive $2\\times 2$ subarray has four pairwise distinct signed clockwise edge differences. For a subarray with top row $p,q$ and bottom row $r,s$, these differences are $q-p,\\ s-q,\\ r-s,\\ p-r$.\n\nProve that for every positive integer $n$, the count satisfies\n$$a(n)=2^{n/2-2}\\bigl[(2\\sqrt{2}-3)(-1)^{n+1}+3+2\\sqrt{2}\\bigr]+2.$$",
+      "title": "Alex’s formula for four-column ternary arrays"
+    },
+    "zh": {
+      "contribution": "命题把给出的实数闭式与合格的带标号数组总数的四分之一相联系。合格数组的每个相邻方块都有四个两两不同的顺时针有符号边差。",
+      "credit": "Alex 提出问题并给出经验闭式。Andrew 后来在数学 Stack Exchange 的答帖中给出计数论证。整数数列在线百科全书提供数列背景。",
+      "motivation": "数列的前几项提示，满足局部边差条件的四列三元数组计数可能有简短的闭式。原问题要求证明该闭式在每个正整数下标处都成立。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下述条件的带标号 $(n+1)\\times 4$ 数组总数的四分之一。数组的元素取自 $\\{0,1,2\\}$，且每个相邻的 $2\\times 2$ 子块的四个顺时针有符号边差两两不同。若子块上行为 $p,q$、下行为 $r,s$，这四个边差为 $q-p,\\ s-q,\\ r-s,\\ p-r$。\n\n证明对每个正整数 $n$ 都有\n$$a(n)=2^{n/2-2}\\bigl[(2\\sqrt{2}-3)(-1)^{n+1}+3+2\\sqrt{2}\\bigr]+2.$$",
+      "title": "Alex 的四列三元数组计数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072705-63D3-AlexFourColumnTernaryArrayFormula",
+  "review_scope": {
+    "boundary_cases": "Index one gives two rows and three adjacent squares. Index zero is outside the source statement, and no square wraps at a boundary.",
+    "correspondence": {
+      "conclusion": "One quarter of the cardinality equals the complete real expression in the opening display at every positive index.",
+      "correspondence": "The finite row and column types select exactly the required cells. Integer representatives give signed differences. The real cast, division, real power, parity factor, and square roots preserve the displayed equality.",
+      "definitions": "The labelled arrays have four columns, one more row than the index, and entries zero through two. Edge differences use integer subtraction around each square in clockwise order.",
+      "hypotheses": "The natural index is positive and every adjacent square must have pairwise distinct signed edge differences. Each indexed array is counted once.",
+      "reviewer": "site-review-GjPqFUfQa2uHsZhda-QaU2hRVBcBPdq0b6NpubyQPW0",
+      "scope": "The question concerns only Alex’s four-column closed form. The adjacent widths, generating functions, and separate recurrence statements use different targets.",
+      "source_statement": "Alex asks in Math Stack Exchange question 4983723 for an analytical proof that his opening empirical expression gives the counting sequence indexed by the positive integers."
+    },
+    "dependencies": "The Lean target imports Mathlib for finite matrices and cardinalities, integer arithmetic, real powers, and square roots. The separate written answer is literature credit.",
+    "domains": "The index is a positive natural number, entries belong to a three-element finite type, differences belong to the integers, and the normalized equality belongs to the reals.",
+    "nonvacuity": "Andrew’s initial case counts sixteen labelled arrays at index one, which gives four after normalization. Alex lists four as the first term.",
+    "preparer": "site-publication-f2761c4f8051e15878f4ef7afb7b598065377d00",
+    "reviewer": "site-review-GjPqFUfQa2uHsZhda-QaU2hRVBcBPdq0b6NpubyQPW0",
+    "source_sha256": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d",
+    "target_digest": "d48a421f364d81be557de58ff7753cfe95fa21ae2a27eea978493eec32cef856"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex"
+    ],
+    "locator": "Alex’s Math Stack Exchange question 4983723, saved text last edited on 2024-10-13 UTC. See the opening displayed formula and the request for an analytical proof that it agrees with A209722.",
+    "path": "README.md",
+    "prior_credit": "Alex posed the empirical identity for OEIS A209722. Andrew later gave a counting proof by classifying boundary subblocks in his Math Stack Exchange answer 4995628.",
+    "revision": "f2761c4f8051e15878f4ef7afb7b598065377d00",
+    "sha256": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d"
+  },
+  "source_digest": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d",
+  "sources": {
+    "README.md": {
+      "sha256": "6c76f8b0bd9604c639c408b26f49f3ecdeb21826e6a21e8caac2dba180cc546d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let valid (A : Matrix (Fin (n + 1)) (Fin 4) (Fin 3)) : Prop :=\n      ∀ (i : Fin n) (j : Fin 3),\n        let a : ℤ := (A i.castSucc j.castSucc).val\n        let b : ℤ := (A i.castSucc j.succ).val\n        let c : ℤ := (A i.succ j.castSucc).val\n        let d : ℤ := (A i.succ j.succ).val\n        [b - a, d - b, c - d, a - c].Pairwise (· ≠ ·)\n    let count := Nat.card {A : Matrix (Fin (n + 1)) (Fin 4) (Fin 3) // valid A}\n    (count : ℝ) / 4 =\n      Real.rpow (2 : ℝ) ((n : ℝ) / 2 - 2) *\n        ((2 * Real.sqrt 2 - 3) * (-1 : ℝ) ^ (n + 1) + 3 + 2 * Real.sqrt 2) + 2\n",
+    "state": "preparing",
+    "target_digest": "d48a421f364d81be557de58ff7753cfe95fa21ae2a27eea978493eec32cef856"
+  },
+  "target_id": "proposition"
+}
